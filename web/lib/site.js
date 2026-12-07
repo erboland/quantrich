@@ -4,9 +4,9 @@ export const SITE = {
   tagline: 'Has your bank switched to post-quantum encryption?',
   // On Vercel the production URL is picked up automatically; set NEXT_PUBLIC_SITE_URL once you attach a custom domain.
   url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3210')).replace(/\/$/, ''),
-  // Both are optional. Until they are set the site does not show a corrections address or claim to be open source.
+  // contact is optional; until it is set, corrections go through the repository's issues.
   contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
-  repo: process.env.NEXT_PUBLIC_REPO_URL || null,
+  repo: process.env.NEXT_PUBLIC_REPO_URL || 'https://github.com/erboland/quantrich',
   xHandle: process.env.NEXT_PUBLIC_X_HANDLE || '',
 };
 

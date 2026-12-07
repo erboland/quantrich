@@ -51,6 +51,8 @@ export default function Methodology() {
       <h2 id="corrections">Corrections and re-scans</h2>
       {SITE.contact ? (
         <p>If a result looks wrong, run the command above and email the output to <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a>. We re-scan, and if we were wrong we correct the row and say so. Fixed your configuration? Grade your domain again from the home page; the leaderboard is rebuilt from fresh scans on each update.</p>
+      ) : SITE.repo ? (
+        <p>If a result looks wrong, run the command above and <a href={`${SITE.repo}/issues`}>open an issue</a> with the output. We re-scan, and if we were wrong we correct the row and say so. Fixed your configuration? Grade your domain again from the home page; live results refresh within the hour, and the leaderboard is rebuilt from fresh scans on each update.</p>
       ) : (
         <p>If a result looks wrong, run the command above and compare. Live results refresh within the hour, so grading your domain again from the home page picks up any configuration change. The leaderboard is rebuilt from fresh scans on each update, and a corrections address will be listed here.</p>
       )}
