@@ -1,0 +1,18 @@
+# Only the code is public. Everything else in this folder stays out unless it is listed here.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/action.yml
+!/cli/
+!/web/
+
+# Never, wherever they are
+node_modules/
+.next/
+.vercel/
+.data/
+.env*
+!.env.example
+*.bak.*
+.DS_Store

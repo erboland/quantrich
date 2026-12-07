@@ -1,0 +1,58 @@
+name: 'Quant.rich crypto inventory'
+description: 'Find quantum-vulnerable cryptography (RSA, ECDH, ECDSA…) in your repo. Writes a CycloneDX CBOM, uploads SARIF to code scanning, and summarises the migration order.'
+author: 'Quant.rich'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  path:
+    description: 'Directory to scan'
+    default: '.'
+  fail-on:
+    description: 'Fail the job on findings at or above: critical | high | medium. Empty = never fail.'
+    default: ''
+  exclude:
+    description: 'Space-separated paths to skip, e.g. "test docs"'
+    default: ''
+  upload-sarif:
+    description: 'Upload results to GitHub code scanning (needs security-events: write)'
+    default: 'true'
+outputs:
+  grade:
+    description: 'Letter grade A–F'
+    value: ${{ steps.scan.outputs.grade }}
+  vulnerable:
+    description: 'Number of quantum-vulnerable uses found'
+    value: ${{ steps.scan.outputs.vulnerable }}
+  harvestable:
+    description: 'Number of key-exchange / encryption uses (harvestable today)'
+    value: ${{ steps.scan.outputs.harvestable }}
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - id: scan
+      shell: bash
+      env:
+        QG_PATH: ${{ inputs.path }}
+        QG_FAIL_ON: ${{ inputs.fail-on }}
+        QG_EXCLUDE: ${{ inputs.exclude }}
+      run: |
+        args=("$QG_PATH" --out "$RUNNER_TEMP/quantrich")
+        if [ -n "$QG_FAIL_ON" ]; then args+=(--fail-on "$QG_FAIL_ON"); fi
+        for x in $QG_EXCLUDE; do args+=(--exclude "$x"); done
+        node "$GITHUB_ACTION_PATH/cli/bin/quantrich.mjs" "${args[@]}"
+    - if: ${{ always() && inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ runner.temp }}/quantrich/quantrich.sarif
+        category: quantrich
+      continue-on-error: true
+    - if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: quantrich-cbom
+        path: ${{ runner.temp }}/quantrich/
+        if-no-files-found: ignore

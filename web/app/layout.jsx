@@ -1,0 +1,56 @@
+import './globals.css';
+import Link from 'next/link';
+import { Sofia_Sans_Extra_Condensed, Sofia_Sans, Sofia_Sans_Condensed } from 'next/font/google';
+import { SITE } from '@/lib/site';
+import { getLeaderboard } from '@/lib/leaderboard';
+
+// Lab type: one family in three widths.
+const display = Sofia_Sans_Extra_Condensed({ subsets: ['latin', 'cyrillic'], weight: ['800', '900'], variable: '--font-display', display: 'swap' });
+const sans = Sofia_Sans({ subsets: ['latin', 'cyrillic'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
+const label = Sofia_Sans_Condensed({ subsets: ['latin', 'cyrillic'], weight: ['600', '700'], variable: '--font-label', display: 'swap' });
+
+// The share image's address carries the scan date and the two headline numbers, so a re-scan gives it a new address.
+const lb = getLeaderboard();
+const OG = `/og?v=${String(lb.generatedAt).slice(0, 10)}-${lb.stats.finance}-${lb.stats.notYet}`;
+
+export const metadata = {
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name}: has your bank switched to post-quantum encryption?`, template: `%s · ${SITE.name}` },
+  description: 'Free 5-second check: has a site switched to post-quantum encryption, or can its traffic be recorded today and decrypted later? With a public leaderboard of the biggest banks, exchanges and payment companies.',
+  openGraph: { siteName: SITE.name, type: 'website', images: [{ url: OG, width: 1200, height: 630, alt: `${SITE.name}: has your bank switched to post-quantum encryption?` }] },
+  twitter: { card: 'summary_large_image', site: SITE.xHandle || undefined, images: [OG] },
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${display.variable} ${sans.variable} ${label.variable}`}>
+      <body>
+        <header className="site-head">
+          <div className="wrap">
+            <Link href="/" className="logo"><span className="logo-mark">Q</span>{SITE.name}</Link>
+            <nav className="nav" aria-label="Main">
+              <Link href="/leaderboard" className="keep">Leaderboard</Link>
+              <Link href="/company" className="keep">Your company</Link>
+              <Link href="/riemann">Riemann FAQ</Link>
+              <Link href="/methodology">Methodology</Link>
+              <Link href="/#code">Scan your code</Link>
+              <Link href="/#scan" className="cta">Grade a site →</Link>
+            </nav>
+          </div>
+        </header>
+        <main>{children}</main>
+        <footer className="site-foot">
+          <div className="wrap">
+            <div>{SITE.name} measures one thing: whether a site has moved its key exchange to the post-quantum standard. It is not a full security audit.</div>
+            <nav aria-label="Footer">
+              <Link href="/methodology">Methodology</Link>
+              <Link href="/methodology#corrections">Corrections</Link>
+              <Link href="/leaderboard">Leaderboard</Link>
+              {SITE.repo ? <a href={SITE.repo}>Source</a> : null}
+            </nav>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

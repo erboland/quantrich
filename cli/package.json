@@ -1,0 +1,12 @@
+{
+  "name": "quantrich",
+  "version": "1.0.0",
+  "description": "Find quantum-vulnerable cryptography in a codebase and write a CycloneDX CBOM, SARIF and a migration report.",
+  "type": "module",
+  "bin": { "quantrich": "bin/quantrich.mjs" },
+  "files": ["bin", "lib", "README.md"],
+  "scripts": { "test": "node --test test/" },
+  "engines": { "node": ">=18" },
+  "keywords": ["post-quantum", "pqc", "cbom", "cryptography", "sarif", "security"],
+  "license": "MIT"
+}
