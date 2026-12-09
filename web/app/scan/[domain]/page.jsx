@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getScan, normalizeHost } from '@/lib/scan-cache';
+import { getLeaderboard } from '@/lib/leaderboard';
 import { GRADE_META, gradeTone, SITE, WAITLIST_ENABLED } from '@/lib/site';
 import ScanForm from '@/components/ScanForm';
 import ShareBar from '@/components/ShareBar';
@@ -125,6 +126,11 @@ export default async function ScanPage({ params }) {
               <dt>Scanned</dt><dd>{r.scannedAt.replace('T', ' ').slice(0, 16)} UTC · {r.ms} ms</dd>
             </dl>
             {r.notes?.length ? <p className="small muted" style={{ marginTop: 8 }}>Notes: {r.notes.join('; ')}.</p> : null}
+            {(() => {
+              // A live scan can differ from the leaderboard row when a site's servers are not all set up the same way.
+              const row = getLeaderboard().rows.find((x) => x.host === r.host || x.domain === r.host || `www.${x.domain}` === r.host);
+              return row?.notes ? <p className="small muted" style={{ marginTop: 8 }}>Leaderboard note (listed grade {row.grade}): {row.notes.join(' ')}</p> : null;
+            })()}
           </div>
           <div>
             <div className="eyebrow">Verify it yourself</div>

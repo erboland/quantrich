@@ -8,6 +8,8 @@ export function getLeaderboard() {
     ok: !!r.ok, grade: r.ok ? r.grade : null, tls: r.ok ? r.tlsVersion : null,
     kx: r.ok ? r.keyExchange.selected : null, pq: r.ok ? r.keyExchange.pqPreferred : null,
     checked: r.crossChecked === true, error: r.ok ? null : r.error,
+    // Notes we add by hand to a leaderboard row (for example, a site whose servers answer differently).
+    notes: r.notes?.length ? r.notes : null,
   }));
   const graded = rows.filter((r) => r.ok);
   const finance = graded.filter((r) => r.category !== 'bench');

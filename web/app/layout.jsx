@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Sofia_Sans_Extra_Condensed, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import LogoMark from '@/components/LogoMark';
+import { Analytics } from '@vercel/analytics/next';
 import { getLeaderboard } from '@/lib/leaderboard';
 
 // Type roles: Plex Sans for reading, Plex Mono for evidence, the condensed face only for the logo, grade letters and big counts.
@@ -47,10 +48,13 @@ export default function RootLayout({ children }) {
               <Link href="/methodology">Methodology</Link>
               <Link href="/methodology#corrections">Corrections</Link>
               <Link href="/leaderboard">Leaderboard</Link>
+              <Link href="/privacy">Privacy</Link>
               {SITE.repo ? <a href={SITE.repo}>Source</a> : null}
             </nav>
           </div>
         </footer>
+        {/* Page-view counts only: no cookies, nothing that identifies a visitor. */}
+        <Analytics />
       </body>
     </html>
   );

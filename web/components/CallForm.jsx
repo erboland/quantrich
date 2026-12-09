@@ -28,7 +28,7 @@ export default function CallForm({ enabled = true }) {
         <div className="wide"><button className="btn" disabled={state.status === 'loading'}>{state.status === 'loading' ? 'Sending…' : 'Request a call'}</button></div>
       </form>
       {state.status === 'error' ? <div className="form-error" role="alert">{state.message}</div> : null}
-      <p className="small muted" style={{ margin: '12px 0 0' }}>We only use these details to arrange the call. Ask us to delete them at any time.</p>
+      <p className="small muted" style={{ margin: '12px 0 0' }}>We only use these details to arrange the call. Ask us to delete them at any time. <a href="/privacy">Privacy</a></p>
     </>
   );
 }

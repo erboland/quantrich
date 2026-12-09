@@ -23,7 +23,7 @@ export default function Waitlist({ domain = '', interest = 'report', cta = 'Get 
         <button className="btn" disabled={state.status === 'loading'}>{state.status === 'loading' ? 'Saving…' : cta}</button>
       </form>
       {state.status === 'error' ? <div className="form-error" role="alert">{state.message}</div> : null}
-      <p className="small muted" style={{ margin: '10px 0 0' }}>We only use your email to contact you about early access. Ask us to delete it at any time.</p>
+      <p className="small muted" style={{ margin: '10px 0 0' }}>We only use your email to contact you about early access. Ask us to delete it at any time. <a href="/privacy">Privacy</a></p>
     </>
   );
 }

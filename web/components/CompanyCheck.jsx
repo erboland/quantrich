@@ -152,7 +152,7 @@ export default function CompanyCheck({ meta = {}, signup = true }) {
                           <button className="btn" disabled={lead.status === 'loading'}>{lead.status === 'loading' ? 'Saving…' : 'Tell me when it opens'}</button>
                         </form>
                         {lead.status === 'error' ? <div className="form-error" role="alert">{lead.message}</div> : null}
-                        <p className="small muted" style={{ margin: '10px 0 0' }}>We save your email and the list of sites you checked, to contact you about monitoring. Ask us to delete them at any time.</p>
+                        <p className="small muted" style={{ margin: '10px 0 0' }}>We save your email and the list of sites you checked, to contact you about monitoring. Ask us to delete them at any time. <a href="/privacy">Privacy</a></p>
                       </>
                     )}
               </div>
