@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
               <Link href="/riemann">Riemann FAQ</Link>
               <Link href="/methodology">Methodology</Link>
               <Link href="/#code">Scan your code</Link>
-              <Link href="/#scan" className="cta">Grade a site →</Link>
+              <Link href="/company#call" className="cta"><span className="pre">Get a </span>consultation</Link>
             </nav>
           </div>
         </header>

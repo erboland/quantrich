@@ -9,7 +9,8 @@
     "start": "next start -p 3210",
     "scan:leaderboard": "node scripts/scan-leaderboard.mjs",
     "scan": "node scripts/scan-one.mjs",
-    "waitlist": "node scripts/waitlist-export.mjs"
+    "waitlist": "node scripts/waitlist-export.mjs",
+    "alerts": "node scripts/alerts.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

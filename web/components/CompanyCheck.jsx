@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { trackSignup } from '@/lib/track';
 
 // "Check my company": grade a list of the visitor's own sites and their vendors' sites in one go.
 // Every site goes through the same public /api/scan the single-site check uses, three at a time.
@@ -82,6 +83,7 @@ export default function CompanyCheck({ meta = {}, signup = true }) {
       const res = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, interest: 'company', domains: rows.map((r) => r.host) }) });
       const j = await res.json().catch(() => ({}));
       if (!res.ok || !j.ok) throw new Error(j.message || 'Could not save that right now. Please try again.');
+      trackSignup('company');
       setLead({ status: 'done', message: '' });
     } catch (err) { setLead({ status: 'error', message: err.message }); }
   };

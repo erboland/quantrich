@@ -25,20 +25,26 @@ export async function POST(req) {
   const interest = String(body.interest || 'report').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
   // Extra fields from "Check my company" (domains) and "Book a call" (name, company, note). All optional elsewhere.
   const clip = (v, n) => String(v || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
+  // The grade a visitor saw when they asked to be told about a change ("alert").
+  const grade = /^(A\+|[A-DF])$/.test(String(body.grade || '')) ? String(body.grade) : '';
   const name = clip(body.name, 120);
   const company = clip(body.company, 160);
   const note = clip(body.note, 1000);
   const domains = Array.isArray(body.domains) ? [...new Set(body.domains.map((d) => String(d || '').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 253)).filter(Boolean))].slice(0, 50) : [];
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return Response.json({ ok: false, message: 'That email address does not look right.' }, { status: 400 });
+  if (interest === 'alert' && !domain) return Response.json({ ok: false, message: 'Which site should we watch?' }, { status: 400 });
   if (interest === 'call' && (!name || !company)) return Response.json({ ok: false, message: 'Please add your name and company.' }, { status: 400 });
-  const entry = { email, domain, interest, at: new Date().toISOString(), ...(name && { name }), ...(company && { company }), ...(note && { note }), ...(domains.length && { domains }) };
+  const entry = { email, domain, interest, at: new Date().toISOString(), ...(name && { name }), ...(company && { company }), ...(note && { note }), ...(domains.length && { domains }), ...(interest === 'alert' && grade && { grade }) };
   try {
     let stored = false;
     if (process.env.BLOB_READ_WRITE_TOKEN) {
       // keyed by a hash of the address, so signing up twice overwrites instead of duplicating
       const id = crypto.createHash('sha256').update(email).digest('hex').slice(0, 24);
       // call requests and company checks get their own object, so they never overwrite an early-access sign-up
-      const key = interest === 'call' || interest === 'company' ? `waitlist/${interest}-${id}.json` : `waitlist/${id}.json`;
+      // alerts are one object per person and site; the weekly list has its own object too
+      const site = crypto.createHash('sha256').update(domain).digest('hex').slice(0, 12);
+      const key = interest === 'alert' ? `waitlist/alert-${id}-${site}.json`
+        : interest === 'call' || interest === 'company' || interest === 'weekly' ? `waitlist/${interest}-${id}.json` : `waitlist/${id}.json`;
       await put(key, JSON.stringify(entry), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true });
       stored = true;
     }

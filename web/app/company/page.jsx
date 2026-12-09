@@ -26,9 +26,9 @@ export default function Company() {
       <section className="rule-top" id="call">
         <div className="wrap grid-2">
           <div>
-            <div className="eyebrow">Book a call</div>
-            <h2 className="title">Want to talk it through?</h2>
-            <p className="sub">A short call. We go through your results, what to fix first, and what sits behind the front door: the keys in your code, your apps and your servers.</p>
+            <div className="eyebrow">Get a consultation</div>
+            <h2 className="title">Talk it through with us.</h2>
+            <p className="sub">A short consultation, on a call. We go through your results, what to fix first, and what sits behind the front door: the keys in your code, your apps and your servers.</p>
             <p className="sub">Leave your details and we will email you to set a time.</p>
           </div>
           <div className="callout">

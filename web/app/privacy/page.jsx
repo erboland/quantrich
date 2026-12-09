@@ -23,18 +23,21 @@ export default function Privacy() {
 
       <h2>Counting visits</h2>
       <p>We use Vercel Web Analytics to see how many people visit and which pages they open. It uses no cookies. For each page view it records the time, the page, the page you came from, your country and region, and your browser, operating system and device type. Vercel tells visitors apart with a hash made from the request, which is discarded after 24 hours, so a visit cannot be followed from day to day or across other websites. Vercel describes this in its own <a href="https://vercel.com/docs/analytics/privacy-policy">privacy notes for Web Analytics</a>.</p>
+      <p>When someone sends one of our forms, the same counter records that a form was sent, which form it was, and the website the visitor came from. It does not record the email address or anything else typed into the form.</p>
       <p>We do not use advertising trackers, and we load no fonts or scripts from other companies’ servers.</p>
 
       <h2>When you fill in a form</h2>
       <table>
         <thead><tr><th>Form</th><th>What we save</th><th>What we use it for</th></tr></thead>
         <tbody>
+          <tr><td>Site alert</td><td>Your email, the site, and the grade it had when you asked</td><td>To email you once, when that site’s grade changes. We check the site again every week.</td></tr>
+          <tr><td>The switch list</td><td>Your email</td><td>To send you the list of who switched after each scan, at most once a week. Reply to any issue to stop.</td></tr>
           <tr><td>Early access</td><td>Your email, and the site you were looking at</td><td>To email you when the report is ready</td></tr>
           <tr><td>Company check: monitoring</td><td>Your email and the list of sites you checked</td><td>To email you when monitoring opens</td></tr>
-          <tr><td>Book a call</td><td>Your name, company, email and your note</td><td>To reply and set a time</td></tr>
+          <tr><td>Get a consultation</td><td>Your name, company, email and your note</td><td>To reply and set a time</td></tr>
         </tbody>
       </table>
-      <p>Each entry is saved with the time it was sent, in a private store at our hosting provider, Vercel.{telegram ? ' A copy is sent to our own Telegram account so that we see it quickly.' : ''} We do not sell it, share it with anyone else, or add you to a newsletter.</p>
+      <p>Each entry is saved with the time it was sent, in a private store at our hosting provider, Vercel.{telegram ? ' A copy is sent to our own Telegram account so that we see it quickly.' : ''} We do not sell it or share it with anyone else, and we only send you what you asked for: the switch list goes only to people who asked for the switch list.</p>
       <p>Running a company check without leaving an email saves nothing. We do not keep the list; each site on it is scanned like any other.</p>
 
       <h2>Who else handles the data</h2>
@@ -47,7 +50,7 @@ export default function Privacy() {
       <h2>Seeing or deleting your data</h2>
       <p>You can ask what we hold about you, ask us to correct it, or ask us to delete it, at any time and without giving a reason. {SITE.contact
         ? <>Write to <a href={`mailto:${SITE.contact}`}>{SITE.contact}</a> from the address you used.</>
-        : <>Send the request through the <Link href="/company#call">call form</Link> with the email address you used and the word “delete” in the note.</>} We delete form entries within 30 days of a request.</p>
+        : <>Send the request through the <Link href="/company#call">consultation form</Link> with the email address you used and the word “delete” in the note.</>} We delete form entries within 30 days of a request.</p>
       <p>We keep form entries until you ask us to delete them or until the reason we collected them has passed.</p>
 
       <h2>Companies on the leaderboard</h2>

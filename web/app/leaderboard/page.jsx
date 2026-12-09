@@ -2,8 +2,9 @@ import Link from 'next/link';
 import LeaderboardTable from '@/components/LeaderboardTable';
 import GradeBar from '@/components/GradeBar';
 import ScanForm from '@/components/ScanForm';
+import Waitlist from '@/components/Waitlist';
 import { getLeaderboard } from '@/lib/leaderboard';
-import { SITE } from '@/lib/site';
+import { SITE, WAITLIST_ENABLED } from '@/lib/site';
 
 export const metadata = {
   title: 'Post-quantum leaderboard: banks, exchanges, fintechs',
@@ -37,6 +38,15 @@ export default function Leaderboard() {
               <div className="bar" style={{ height: 8 }}><i className="a" style={{ width: `${(c.pq / c.total) * 100}%` }} /><i className="c" style={{ width: `${100 - (c.pq / c.total) * 100}%` }} /></div>
             </div>
           ))}
+        </div>
+        <div className="alert-band" id="weekly">
+          <div>
+            <strong>Get the switch list by email.</strong>
+            <span>Who switched and who has not, after each scan. One short email a week at most.</span>
+          </div>
+          <div><Waitlist interest="weekly" cta="Send it to me" placeholder="you@example.com" enabled={WAITLIST_ENABLED}
+            note="We use your email for this list and nothing else. Reply to any issue to stop."
+            done="Done. The next switch list goes to {email}." /></div>
         </div>
         <LeaderboardTable rows={lb.rows} categories={lb.categories} siteUrl={SITE.url} />
       </div>

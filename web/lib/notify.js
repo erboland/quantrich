@@ -26,5 +26,7 @@ export function describeEntry(e) {
     const d = e.domains || [];
     return ['quant.rich: monitoring sign-up', e.email, d.length ? `${d.length} site${d.length === 1 ? '' : 's'}: ${d.slice(0, 12).join(', ')}${d.length > 12 ? ', …' : ''}` : ''].filter(Boolean).join('\n');
   }
+  if (e.interest === 'alert') return ['quant.rich: alert sign-up', e.email, `${e.domain}${e.grade ? ` (was ${e.grade})` : ''}`].join('\n');
+  if (e.interest === 'weekly') return ['quant.rich: weekly list sign-up', e.email].join('\n');
   return [`quant.rich: sign-up (${e.interest})`, e.email, e.domain || ''].filter(Boolean).join('\n');
 }

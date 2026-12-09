@@ -22,7 +22,7 @@ export default function Home() {
           <h1>We get your company <span className="hl">quantum-ready.</span></h1>
           <p className="lede">Check any bank or company in 5 seconds. Then we map every site and vendor you rely on, and help your team switch.</p>
           <ScanForm />
-          <p className="hero-next"><Link href="/company">Check my whole company →</Link><Link href="/company#call">Book a call</Link></p>
+          <p className="hero-next"><Link className="btn primary" href="/company#call">Get a consultation</Link><Link href="/company">Check my whole company →</Link></p>
         </div>
         <div className="scan-panel">
           <div className="scan-panel-head"><strong>Finance leaderboard</strong><span>Scanned {scanned}</span></div>
@@ -63,7 +63,7 @@ export default function Home() {
           <div>
             <div className="service"><h3>Check a site</h3><p>Any site, 5 seconds, free. You get a letter grade and the evidence behind it.</p><Link href="/#scan">Grade a site →</Link></div>
             <div className="service"><h3>Map your company</h3><p>Paste your sites and your vendors. We check every one and show you which still use the old locks. Free.</p><Link href="/company">Check my company →</Link></div>
-            <div className="service"><h3>Switch, then prove it</h3><p>A short call about your results. Then we help your team switch on the new encryption, and re-scan to prove it.</p><Link href="/company#call">Book a call →</Link></div>
+            <div className="service"><h3>Switch, then prove it</h3><p>A consultation about your results. Then we help your team switch on the new encryption, and re-scan to prove it.</p><Link href="/company#call">Get a consultation →</Link></div>
           </div>
         </div>
       </section>
@@ -105,6 +105,15 @@ export default function Home() {
             ))}
           </div>
           <p style={{ marginTop: 22 }}><Link className="btn ghost" href="/leaderboard">Open the full leaderboard →</Link></p>
+          <div className="alert-band" style={{ marginTop: 30 }}>
+            <div>
+              <strong>Get told when one of them switches.</strong>
+              <span>The switch list: who moved and who has not, after each scan. One short email a week at most.</span>
+            </div>
+            <div><Waitlist interest="weekly" cta="Send it to me" placeholder="you@example.com" enabled={WAITLIST_ENABLED}
+              note="We use your email for this list and nothing else. Reply to any issue to stop."
+              done="Done. The next switch list goes to {email}." /></div>
+          </div>
         </div>
       </section>
 

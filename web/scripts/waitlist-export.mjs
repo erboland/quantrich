@@ -22,7 +22,10 @@ if (di >= 0) {
   const email = String(args[di + 1] || '').trim().toLowerCase();
   if (!email.includes('@')) { console.error('Usage: --delete someone@example.com'); process.exit(2); }
   const id = crypto.createHash('sha256').update(email).digest('hex').slice(0, 24);
-  await del([`waitlist/${id}.json`, `waitlist/call-${id}.json`, `waitlist/company-${id}.json`]);
+  // every object of this person: early access, call, company check, weekly list and each site alert
+  const mine = []; let c;
+  do { const page = await list({ prefix: 'waitlist/', cursor: c, limit: 1000 }); mine.push(...page.blobs.map((b) => b.pathname).filter((n) => n.includes(id))); c = page.hasMore ? page.cursor : undefined; } while (c);
+  if (mine.length) await del(mine);
   console.log(`Deleted the sign-up for ${email} (if it existed).`);
   process.exit(0);
 }
@@ -47,7 +50,7 @@ if (args.includes('--csv')) {
 } else {
   console.log(`${entries.length} sign-up${entries.length === 1 ? '' : 's'}`);
   for (const e of entries) {
-    console.log(`  ${String(e.at).slice(0, 16).replace('T', ' ')}  ${String(e.email).padEnd(36)} ${String(e.domain || '-').padEnd(28)} ${e.interest}`);
+    console.log(`  ${String(e.at).slice(0, 16).replace('T', ' ')}  ${String(e.email).padEnd(36)} ${String(e.domain || '-').padEnd(28)} ${e.interest}${e.grade ? ` (was ${e.grade})` : ''}`);
     if (e.name || e.company) console.log(`      ${[e.name, e.company].filter(Boolean).join(', ')}`);
     if (e.note) console.log(`      "${e.note}"`);
     if (e.domains?.length) console.log(`      sites: ${e.domains.join(', ')}`);

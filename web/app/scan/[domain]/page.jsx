@@ -95,6 +95,16 @@ export default async function ScanPage({ params }) {
         </div>
       </div>
 
+      <div className="alert-band">
+        <div>
+          <strong>{r.harvestable ? `Get an email when ${r.host} switches.` : `Get an email if ${r.host} changes.`}</strong>
+          <span>We check again every week and write to you once, when the grade changes.</span>
+        </div>
+        <div><Waitlist domain={r.host} interest="alert" grade={r.grade} cta="Email me" placeholder="you@example.com" enabled={WAITLIST_ENABLED}
+          note="We use your email for this one alert and nothing else. Ask us to delete it at any time."
+          done={`Done. We will write to {email} when the grade for ${r.host} changes.`} /></div>
+      </div>
+
       <div className="grid-2" style={{ paddingBottom: 30 }}>
         <div style={{ display: 'grid', gap: 18 }}>
           <div>
@@ -154,6 +164,7 @@ openssl s_client -connect ${r.host}:443 \\
             <h3>This is one host. Your exposure is everything else.</h3>
             <p className="muted">APIs, mobile apps, VPNs, JWT signing keys, SSH, databases. Get a full cryptographic inventory for {r.host.replace(/^www\./, '')}, mapped to PCI DSS 12.3.3 and the 2030 deadlines.</p>
             <Waitlist domain={r.host} interest="report" cta="Request the report" enabled={WAITLIST_ENABLED} />
+            <p className="small" style={{ margin: '14px 0 0' }}>Want it done for you? <Link href="/company#call">Get a consultation →</Link></p>
           </div>
           <div>
             <div className="eyebrow">Grade another</div>
