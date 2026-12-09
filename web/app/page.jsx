@@ -2,23 +2,40 @@ import Link from 'next/link';
 import ScanForm from '@/components/ScanForm';
 import Waitlist from '@/components/Waitlist';
 import GradeBar from '@/components/GradeBar';
+import HeroLattice from '@/components/HeroLattice';
 import { getLeaderboard } from '@/lib/leaderboard';
 import { GRADE_META, gradeTone, SITE, WAITLIST_ENABLED } from '@/lib/site';
 
 export default function Home() {
   const lb = getLeaderboard();
   const s = lb.stats;
+  const scanned = new Date(lb.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  // Six well-known names, shown with whatever the latest scan found for them.
+  const preview = ['chase.com', 'hsbc.com', 'citi.com', 'goldmansachs.com', 'stripe.com', 'coinbase.com']
+    .map((d) => lb.rows.find((r) => r.domain === d)).filter((r) => r && r.ok);
   return (
     <>
-      <div className="wrap hero">
-        <Link href="/leaderboard" className="kicker"><b>{new Date(lb.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</b> {s.finance} finance sites graded on post-quantum encryption →</Link>
-        <h1>We graded {s.finance} of the biggest names in finance. <em>{s.notYet} are not ready.</em></h1>
-        <p className="lede">
-          On 2 December the NSA told national security systems to “immediately accelerate the transition to post-quantum cryptography”,
-          warning that adversaries are already collecting encrypted traffic to decrypt later. The first step already ships in every browser,
-          and on the server it is one setting. Check any site in five seconds.
-        </p>
-        <ScanForm />
+      <div className="hero-stage">
+      <HeroLattice />
+      <div className="wrap hero-grid">
+        <div>
+          <h1>We get your company <span className="hl">quantum-ready.</span></h1>
+          <p className="lede">Check any bank or company in 5 seconds. Then we map every site and vendor you rely on, and help your team switch.</p>
+          <ScanForm />
+          <p className="hero-next"><Link href="/company">Check my whole company →</Link><Link href="/company#call">Book a call</Link></p>
+        </div>
+        <div className="scan-panel">
+          <div className="scan-panel-head"><strong>Finance leaderboard</strong><span>Scanned {scanned}</span></div>
+          {preview.map((r, i) => (
+            <Link key={r.domain} className="scan-row" style={{ '--i': i }} href={`/scan/${r.host}`}>
+              <span className="who">{r.name}<small>{r.host}</small></span>
+              <span className="kx">{r.kx}</span>
+              <span className={`chip t-${gradeTone(r.grade)}`}>{r.grade}</span>
+            </Link>
+          ))}
+          <div className="scan-panel-foot"><span>{s.pq} of {s.finance} have switched. {s.notYet} have not.</span><Link href="/leaderboard">See all {s.finance} →</Link></div>
+        </div>
+      </div>
       </div>
 
       <div className="wrap">
@@ -33,17 +50,20 @@ export default function Home() {
           <div className="stat"><div className="num">0</div><div className="lab">earn an A+. Nobody serves a post-quantum certificate yet.</div></div>
         </div>
         <p className="small muted" style={{ marginTop: 12 }}>
-          Scanned {new Date(lb.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. {s.crossChecked} of {s.graded} results independently confirmed with OpenSSL 3.5. <Link href="/leaderboard">See the full leaderboard</Link>
+          {s.crossChecked} of {s.graded} results independently confirmed with OpenSSL 3.5. <Link href="/methodology">How we measure</Link>
         </p>
       </div>
 
       <section>
-        <div className="wrap">
-          <div className="callout offer">
-            <div className="eyebrow">For your company</div>
-            <h2 className="title">Is your whole company ready for quantum?</h2>
-            <p className="sub">Paste your sites and your vendors. We check every one and show you which still use the old locks. Free.</p>
-            <p className="offer-actions"><Link className="btn" href="/company">Check my company →</Link><Link className="btn ghost" href="/company#call">Book a call</Link></p>
+        <div className="wrap services">
+          <div>
+            <h2 className="title">From a 5-second check to a finished switch.</h2>
+            <p className="sub">Start free. Bring us in when you want it done.</p>
+          </div>
+          <div>
+            <div className="service"><h3>Check a site</h3><p>Any site, 5 seconds, free. You get a letter grade and the evidence behind it.</p><Link href="/#scan">Grade a site →</Link></div>
+            <div className="service"><h3>Map your company</h3><p>Paste your sites and your vendors. We check every one and show you which still use the old locks. Free.</p><Link href="/company">Check my company →</Link></div>
+            <div className="service"><h3>Switch, then prove it</h3><p>A short call about your results. Then we help your team switch on the new encryption, and re-scan to prove it.</p><Link href="/company#call">Book a call →</Link></div>
           </div>
         </div>
       </section>
@@ -51,7 +71,6 @@ export default function Home() {
       <section className="rule-top">
         <div className="wrap grid-2">
           <div>
-            <div className="eyebrow">What the grade means</div>
             <h2 className="title">One question, one letter.</h2>
             <p className="sub">
               Can traffic that an attacker records today be decrypted later? That depends on a single setting: the key exchange your server
@@ -75,7 +94,6 @@ export default function Home() {
 
       <section className="rule-top">
         <div className="wrap">
-          <div className="eyebrow">Leaderboard</div>
           <h2 className="title">{s.notYet} big names in finance are not there yet.</h2>
           <p className="sub">
             Most of the industry got post-quantum key exchange for free when Cloudflare, Akamai, AWS and Google turned it on. These front doors
@@ -93,7 +111,6 @@ export default function Home() {
       <section className="rule-top" id="code">
         <div className="wrap grid-2">
           <div>
-            <div className="eyebrow">Beyond the front door</div>
             <h2 className="title">The website is the easy 1%.</h2>
             <p className="sub">
               A CDN can fix your homepage. It cannot fix the RSA keys in your JWT signing, the ECDSA in your mobile app, or the SSH config on your
@@ -141,8 +158,7 @@ jobs:
 
       <section className="rule-top">
         <div className="wrap narrow">
-          <div className="eyebrow">Questions people are asking this week</div>
-          <h2 className="title">The short version.</h2>
+          <h2 className="title" style={{ marginBottom: 26 }}>Questions people are asking this week.</h2>
           <details>
             <summary>Did the Riemann Hypothesis proof break RSA or Bitcoin?</summary>
             <p>No. The hypothesis is a statement about how evenly prime numbers are spread out. Knowing it is true does not give anyone a method for factoring large numbers or solving discrete logarithms, which is what breaking RSA and elliptic-curve cryptography requires. Cryptographers have assumed it was true for decades. <Link href="/riemann">The longer explanation</Link>.</p>

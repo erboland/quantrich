@@ -10,7 +10,7 @@ export default function Riemann() {
   return (
     <div className="wrap narrow prose" style={{ paddingTop: 54, paddingBottom: 30 }}>
       <div className="eyebrow">Explainer · updated 4 December 2026</div>
-      <h1>Did the Riemann Hypothesis proof break encryption? <em style={{ color: 'var(--accent)', fontStyle: 'normal' }}>No.</em></h1>
+      <h1>Did the Riemann Hypothesis proof break encryption? No.</h1>
       <p className="big">The proof tells us where the primes are, more precisely than before. Breaking RSA needs something else entirely: a fast way to split a number into its prime factors. The proof does not contain one.</p>
 
       <h2>What happened</h2>

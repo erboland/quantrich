@@ -56,7 +56,7 @@ export default async function ScanPage({ params }) {
     return (
       <div className="wrap" style={{ padding: '64px 24px' }}>
         <div className="eyebrow">Not graded</div>
-        <h1 style={{ fontSize: 'clamp(46px, 6.6vw, 88px)', lineHeight: 0.92, maxWidth: '20ch' }}>We could not grade {r.host || input}.</h1>
+        <h1 style={{ maxWidth: '20ch' }}>We could not grade {r.host || input}.</h1>
         <p className="lede" style={{ marginTop: 16 }}>{r.message}</p>
         <p className="muted" style={{ maxWidth: '62ch' }}>
           {r.error === 'unreachable' || r.error === 'scan_timeout' || r.error === 'no_tls'

@@ -14,7 +14,7 @@ export default function Company() {
     <>
       <div className="wrap hero">
         <div className="eyebrow">Check my company</div>
-        <h1 style={{ fontSize: 'clamp(46px, 6.6vw, 92px)', lineHeight: 0.92, maxWidth: '18ch', marginTop: 0 }}>Is your whole company ready for quantum?</h1>
+        <h1 style={{ maxWidth: '18ch' }}>Is your whole company ready for quantum?</h1>
         <p className="lede">Paste your sites and your vendors. We check every one and show you which still use the old locks. Free.</p>
         <CompanyCheck meta={GRADE_META} signup={WAITLIST_ENABLED} />
         <p className="small muted" style={{ marginTop: 22, maxWidth: '70ch' }}>

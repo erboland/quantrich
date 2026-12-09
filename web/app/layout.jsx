@@ -1,17 +1,18 @@
 import './globals.css';
 import Link from 'next/link';
-import { Sofia_Sans_Extra_Condensed, Sofia_Sans, Sofia_Sans_Condensed } from 'next/font/google';
+import { Sofia_Sans_Extra_Condensed, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { SITE } from '@/lib/site';
+import LogoMark from '@/components/LogoMark';
 import { getLeaderboard } from '@/lib/leaderboard';
 
-// Lab type: one family in three widths.
+// Type roles: Plex Sans for reading, Plex Mono for evidence, the condensed face only for the logo, grade letters and big counts.
 const display = Sofia_Sans_Extra_Condensed({ subsets: ['latin', 'cyrillic'], weight: ['800', '900'], variable: '--font-display', display: 'swap' });
-const sans = Sofia_Sans({ subsets: ['latin', 'cyrillic'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
-const label = Sofia_Sans_Condensed({ subsets: ['latin', 'cyrillic'], weight: ['600', '700'], variable: '--font-label', display: 'swap' });
+const sans = IBM_Plex_Sans({ subsets: ['latin', 'cyrillic'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin', 'cyrillic'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 // The share image's address carries the scan date and the two headline numbers, so a re-scan gives it a new address.
 const lb = getLeaderboard();
-const OG = `/og?v=${String(lb.generatedAt).slice(0, 10)}-${lb.stats.finance}-${lb.stats.notYet}`;
+const OG = `/og?v=d2-${String(lb.generatedAt).slice(0, 10)}-${lb.stats.finance}-${lb.stats.notYet}`;
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -23,11 +24,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${label.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <header className="site-head">
           <div className="wrap">
-            <Link href="/" className="logo"><span className="logo-mark">Q</span>{SITE.name}</Link>
+            <Link href="/" className="logo"><LogoMark className="logo-mark" />{SITE.name}</Link>
             <nav className="nav" aria-label="Main">
               <Link href="/leaderboard" className="keep">Leaderboard</Link>
               <Link href="/company" className="keep">Your company</Link>

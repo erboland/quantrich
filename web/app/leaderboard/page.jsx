@@ -18,8 +18,8 @@ export default function Leaderboard() {
     <>
       <div className="wrap" style={{ paddingTop: 54 }}>
         <div className="eyebrow">Leaderboard · scanned {date}</div>
-        <h1 style={{ fontSize: 'clamp(54px, 9vw, 124px)', lineHeight: 0.9, maxWidth: '18ch' }}>
-          {s.pct}% of finance is post-quantum at the front door. <em style={{ color: 'var(--f)', fontStyle: 'normal' }}>{s.notYet} are not.</em>
+        <h1 style={{ maxWidth: '22ch', margin: '12px 0 16px' }}>
+          {s.pct}% of finance is post-quantum at the front door. {s.notYet} are not.
         </h1>
         <p className="lede" style={{ marginTop: 20 }}>
           We connected to {s.finance} banks, crypto platforms, fintechs, brokerages and market operators the way a current browser does, and
